@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Product Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    tr:hover {
+      background-color: #f8f9fa;
+      cursor: pointer;
+    }
+    .img-thumb {
+      width: 50px;
+      height: 50px;
+      object-fit: cover;
+    }
+  </style>
+</head>
+<body class="p-4">
+
+<div class="container">
+  <h2 class="mb-3">Product Dashboard</h2>
+
+  <!-- Search + Create -->
+  <div class="d-flex justify-content-between mb-3">
+    <input id="searchInput" class="form-control w-25" placeholder="Search by title...">
+    <div>
+      <button class="btn btn-success me-2" onclick="openCreateModal()">Create</button>
+      <button class="btn btn-secondary" onclick="exportCSV()">Export CSV</button>
+    </div>
+  </div>
+
+  <!-- Page size -->
+  <div class="mb-2">
+    Show
+    <select id="pageSize" onchange="changePageSize()">
+      <option>5</option>
+      <option>10</option>
+      <option>20</option>
+    </select>
+    items
+  </div>
+
+  <!-- Table -->
+  <table class="table table-bordered table-hover">
+    <thead class="table-dark">
+      <tr>
+        <th>ID</th>
+        <th onclick="sortBy('title')">Title ⬍</th>
+        <th onclick="sortBy('price')">Price ⬍</th>
+        <th>Category</th>
+        <th>Images</th>
+      </tr>
+    </thead>
+    <tbody id="tableBody"></tbody>
+  </table>
+
+  <!-- Pagination -->
+  <nav>
+    <ul class="pagination" id="pagination"></ul>
+  </nav>
+</div>
+
+<!-- Detail / Edit Modal -->
+<div class="modal fade" id="detailModal">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content p-3">
+      <h5>Product Detail</h5>
+      <input type="hidden" id="detailId">
+      <input id="detailTitle" class="form-control mb-2">
+      <input id="detailPrice" class="form-control mb-2">
+      <textarea id="detailDesc" class="form-control mb-2"></textarea>
+      <button class="btn btn-primary" onclick="updateProduct()">Update</button>
+    </div>
+  </div>
+</div>
+
+<!-- Create Modal -->
+<div class="modal fade" id="createModal">
+  <div class="modal-dialog">
+    <div class="modal-content p-3">
+      <h5>Create Product</h5>
+      <input id="createTitle" class="form-control mb-2" placeholder="Title">
+      <input id="createPrice" class="form-control mb-2" placeholder="Price">
+      <textarea id="createDesc" class="form-control mb-2" placeholder="Description"></textarea>
+      <input id="createImage" class="form-control mb-2" placeholder="Image URL">
+      <button class="btn btn-success" onclick="createProduct()">Create</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
